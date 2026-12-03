@@ -1,0 +1,65 @@
+---
+title: "HW6"
+author: "Christopher Ko"
+date: "2026-10-19"
+output: pdf_document
+---
+
+# Can you improve this analysis code?
+```{r}
+library(bio3d)
+s1 <- read.pdb("4AKE")  # kinase with drug
+s2 <- read.pdb("1AKE")  # kinase no drug
+s3 <- read.pdb("1E4Y")  # kinase with drug
+s1.chainA <- trim.pdb(s1, chain="A", elety="CA")
+s2.chainA <- trim.pdb(s2, chain="A", elety="CA")
+s3.chainA <- trim.pdb(s3, chain="A", elety="CA")
+s1.b <- s1.chainA$atom$b
+s2.b <- s2.chainA$atom$b
+s3.b <- s3.chainA$atom$b
+plotb3(s1.b, sse=s1.chainA, typ="l", ylab="Bfactor") 
+plotb3(s2.b, sse=s2.chainA, typ="l", ylab="Bfactor") 
+plotb3(s3.b, sse=s3.chainA, typ="l", ylab="Bfactor")
+```
+
+
+
+# Simplifying/ generalizing each line 
+We change each of the variables to just x as a placeholder while maintaining the code to remove redundancy 
+
+sx <- read.pdb(x)
+
+sx.chainA <- trim.pdb(sx, chain = "A", elety = "CA")
+
+sx.b <- sx.chainA$atom$b
+
+plotb3(sx.b, sse=sx.chainA, typ ="l", ylab="Bfactor")
+
+
+
+
+# making it a function 
+
+Making it a function allows the variables to be changed while maintaining the code so it can be done for any variable.
+
+```{r}
+Analyze_kinase <- function(x) {
+sx <- read.pdb(x)
+
+sx.chainA <- trim.pdb(sx, chain = "A", elety = "CA")
+
+sx.b <- sx.chainA$atom$b
+
+plotb3(sx.b, sse=sx.chainA, typ ="l", ylab="Bfactor")
+} 
+```
+
+
+
+# test on known answer
+We want to test that the function works using an answer we already know from the top therefor we substitute "4AKE" for the x placeholder to see if it spits out the same thing which it does 
+
+```{r}
+Analyze_kinase("4AKE")
+```
+
