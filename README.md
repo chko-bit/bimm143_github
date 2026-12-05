@@ -11,7 +11,6 @@ My classwork from [BIMM 143 at UC San Diego](https://bioboot.github.io/bimm143_F
 - Class 11: [AlphaFold analysis](class11/class10alphafold.pdf)
 - Class 12: [RNA-Seq analysis with DESeq2](class12/class13.pdf)
 - Class 13: [RNA-Seq mini-project](class13/13_miniproject.html)
-- Class 14: Git and GitHub (this repository)
 - Class 15: [Essential UNIX for bioinformatics](class15/class15lab.html)
 - Class 16: [Analyzing sequencing data in the cloud](class16/class16ghub.qmd)
 - Class 17: [Genome informatics (online)](class17/class17.pdf)
