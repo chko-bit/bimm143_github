@@ -1,0 +1,54 @@
+Nano is a simple text editor. Some key UNIX commands include
+
+-PWD: Print Working Dir (where are we)
+-CD: Change directory (move around)
+-ls: list files inn current Dir
+-mkdir: Make a new Dir (new folder)
+-less: Pager to display/read txt files
+-rm: ReMove, i.e. delete BE CAREFUL!!!
+
+> Q. can you list out 
+
+ls ~/Downloads/*.pdf
+
+>Q. Can I create a new dir in my ~/Downloads dir called pdfs
+
+mkdir ~/Downloads/pdfs
+
+>Q. Can I move all my Downloads pdf files to my new pdfs dir (i.e. tidy up all my PDF files...)
+
+Change the permissions on our AWS keyfile:
+
+# Save the keyfile to a shell variable $KEY
+KEY="chmod 400 c/Users/kaykoDownloads/bimm143_chko.pem"
+SERVER="ubuntu@ec2-54-213-209-40.us-west-2.compute.amazonaws.com"
+
+#Connect to remote machine
+ssh -i $KEY $SERVER
+
+scp -i $KEY $SERVER:/home/ubuntu/work/mm-second.x.zebrafish.tsv
+
+>Q1. What does the star character accomplish in gunzip *.fa.gz command here? Ask Barry, or your class neighbor, if you are not sure!
+
+The star character allows the terminal to unzip anything with the .faaz.gz ending so it will unzip all three mouse1, zebrafish, etc files with one command. 
+
+>Q2. How many sequences are in this mouse.1.protein.faa file? Hint: Try using grep to figure this out…
+
+There are 57055
+
+>Q3. What happens if you run the above head command without the > mm-first.fa part?
+
+It will simply print out the first 11 lines without saving them to the file 
+
+
+>Q4. What happens if you were to use two ‘>’ symbols (i.e. >> mm-first.fa)?
+
+It will add the new output to the end of the previous file instead of starting over with the new output
+
+
+>Q5. How would you determine how many sequences are in the mm-second.fa file?
+
+Use grep -c ">" mm-second.fa
+
+
+>Q6. From reading your results into R how many alignments did we generate statistics for in total?

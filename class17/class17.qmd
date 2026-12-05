@@ -1,0 +1,42 @@
+---
+title: "Class 17 (online)"
+author: "Christopher Ko"
+format: html
+---
+
+# Section 4: Population Scale Analysis
+
+```{r}
+expr <- read.table("rs8067378_ENSG00000172057.6.txt")
+head(expr)
+```
+```{r}
+nrow(expr)
+```
+```{r}
+table(expr$geno)
+```
+```{r}
+tapply(expr$exp, expr$geno, median)
+```
+
+
+
+```{r}
+library(ggplot2)
+```
+
+>Q14. Lets make a boxplot
+
+```{r}
+ggplot(expr) + aes(geno, exp,  fill=geno) +
+  geom_boxplot(notch= TRUE)
+```
+
+We can infer from the relative expression values that the expression of the gene is higher in the AA genotype compared to the AG and GG genotypes, indicating a potential association between genotype and gene expression. Therefore, yes it does appear that SNP affects gene expression
+
+
+## AI usage
+
+Utilized claude to generate R code to find the median expression of the genotypes as well as copilot to fill in the answer for the boxplot analysis. 
+

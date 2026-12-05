@@ -1,19 +1,18 @@
 # BIMM143
-my classwork from [BIMM 143 at UC San Diego](https://bioboot.github.io/bimm143_F26/)
+My classwork from [BIMM 143 at UC San Diego](https://bioboot.github.io/bimm143_F26/)
 
-- Class 04: [Introduction to R]()
-- Class 05: [Data Viz with ggplot]()
-- Class 06: [R functions]()
-- Class 07: [Machine learning for Bioinformatics]()
-- Class 08: [Unsupervised learning mini-project]()
-- Class 09: [Structural Bioinformatics pt1]()
-- Class 10: [Candy mini-project]()
-- Class 11:
-- Class 12:
-- Class 13:
-- Class 14:
-- Class 15:
-- Class 16:
-- Class 17:
-- Class 19:
-- 
+- Class 04: [Bioinformatics data analysis with R](class04/Class-04.html)
+- Class 05: [Data visualization with ggplot](class%2005/class05CK.html)
+- Class 06: [R functions](class06/class6.html) ([homework](class06/class6HW.html))
+- Class 07: [Machine learning for bioinformatics](class07/class07.html)
+- Class 08: [Breast cancer mini-project](class08/lab08.pdf)
+- Class 09: [Structural bioinformatics pt1](class09/Class09.html) ([comparative structure analysis](class09/class09_2.html))
+- Class 10: [Halloween candy mini-project](class10/class10.html)
+- Class 11: [AlphaFold analysis](class11/class10alphafold.pdf)
+- Class 12: [RNA-Seq analysis with DESeq2](class12/class13.pdf)
+- Class 13: [RNA-Seq mini-project](class13/13_miniproject.html)
+- Class 14: Git and GitHub (this repository)
+- Class 15: [Essential UNIX for bioinformatics](class15/class15lab.html)
+- Class 16: [Analyzing sequencing data in the cloud](class16/class16ghub.qmd)
+- Class 17: [Genome informatics (online)](class17/class17.pdf)
+- Class 19: [Pertussis mini-project](class19/class19.pdf)

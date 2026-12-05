@@ -1,0 +1,330 @@
+---
+title: "Class 11: AlphaFold Analysis"
+author: "Christopher Ko"
+format: pdf
+---
+
+## Background
+
+We ran 3 AlphaFold2 predictions,
+
+- HIV-PR_monomer
+- HIV-PR_dimer
+- My find-a-gene protein sequence
+
+Here we analyze the resulting models and make some diagnostic pltos that inform on model realibility 
+
+## HIV-PR Monomer
+
+```{r}
+list.files(path="HIV_monomer_94b5b_2",
+           full.names = F,
+           pattern=".pdb")
+
+```
+
+
+
+
+
+```{r}
+pdb_files <- list.files(path="HIV_monomer_94b5b_2",
+           full.names = T,
+           pattern=".pdb")
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, fit=TRUE, exefile="msa")
+
+```
+
+```{r}
+pdbs
+```
+
+
+
+## RMSD
+Calculate the RMSD of all models to each other 
+
+
+```{r}
+rd <- rmsd(pdbs, fit=T)
+range(rd)
+```
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+pheatmap(rd)
+
+
+```
+
+
+
+## RMSF 
+Calculate RMSF- how far apart each amino-acid across all 5 AlphaFold models
+
+```{r}
+rf <- rmsf(pdbs$xyz)
+
+plot.bio3d(rf)
+```
+
+
+
+## Residue conservation 
+
+Read the AF MSA
+```{r}
+aln_file <- list.files(path="HIV_monomer_94b5b_2",
+                       pattern=".a3m$",
+                        full.names = TRUE)
+```
+
+
+```{r}
+aln <- read.fasta(aln_file[1], to.upper = TRUE)
+```
+```{r}
+dim(aln$ali)
+```
+
+
+
+
+We can score residue conservation in the alignment with the conserv() function
+
+```{r}
+sim <- conserv(aln)
+```
+
+```{r}
+plotb3(sim[1:99], sse=trim.pdbs(pdbs, chain="A"),
+       ylab="Conservation Score")
+```
+
+```{r}
+con <- consensus(aln, cutoff = 0.9)
+con$seq
+```
+
+
+For a final visualization of these functionally important sites we can map ths conservation score to the Occupancy column of a PDB file for viewing in molecular viewer programs such as Mol*, PyMol, VMD, chimera etc. 
+
+```{r}
+m1.pdb <- read.pdb(pdb_files[1])
+occ <- vec2resno(sim[1:99], m1.pdb$atom$resno)
+write.pdb(m1.pdb, o=occ, file="m1_conserv.pdb")
+```
+
+### AF scoress (plDDT and PAE score plots )
+
+
+The pLDDT scores are stored in the PDB models "B-factor" col and in a seperate JSON file in the results directory. We can use either:
+
+```{r}
+plotb3(pdbs$b[1,], typ="l", lwd=2)
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="darkgreen")
+points(pdbs$b[5,], typ="l", col="orange")
+abline(v=100, col="gray")
+
+
+#plot(m1.pdb$atom$b[m1.pdb$calpha], typ= "h")
+```
+
+
+
+
+## HIV-PR Dimer
+
+```{r}
+list.files(path="HIV_dimer_23119_0/",
+           full.names = F,
+           pattern=".pdb")
+
+```
+
+
+```{r}
+pdb_files_dimer <- list.files(path="HIV_dimer_23119_0", full.names = T, pattern=".pdb")
+
+
+pdbs_dimer <- pdbaln(pdb_files_dimer, fit=TRUE, exefile="msa")
+```
+
+```{r}
+pdbs_dimer
+```
+
+### RMSD
+
+```{r}
+rd_dimer <- rmsd(pdbs_dimer, fit=T)
+range(rd_dimer)
+```
+```{r}
+colnames(rd_dimer) <- paste0("m", 1:5)
+rownames(rd_dimer) <- paste0("m", 1:5)
+pheatmap(rd_dimer)
+```
+
+### RMSF
+
+
+```{r}
+rf_dimer <- rmsf(pdbs_dimer$xyz)
+
+plot.bio3d(rf_dimer)
+```
+
+
+### Resideu conservation
+
+```{r}
+aln_file_dimer <- list.files(path="HIV_dimer_23119_0",
+                       pattern=".a3m$",
+                       full.names = TRUE)
+```
+
+```{r}
+aln_dimer <- read.fasta(aln_file_dimer[1], to.upper = TRUE)
+```
+```{r}
+dim(aln_dimer$ali)
+```
+```{r}
+sim_dimer <- conserv(aln_dimer)
+```
+
+```{r}
+plotb3(sim_dimer[1:198], sse=trim.pdbs(pdbs_dimer, chain="A"),
+       ylab="Conservation Score")
+```
+```{r}
+con_dimer <- consensus(aln_dimer, cutoff = 0.9)
+con_dimer$seq
+```
+```{r}
+m1_dimer.pdb <- read.pdb(pdb_files_dimer[1])
+occ_dimer <- vec2resno(sim_dimer[1:198], m1_dimer.pdb$atom$resno)
+write.pdb(m1_dimer.pdb, o=occ_dimer, file="m1_dimer_conserv.pdb")
+```
+
+
+### pLDDT & PAE score plots
+
+```{r}
+plotb3(pdbs_dimer$b[1,], typ="l", lwd=2)
+points(pdbs_dimer$b[2,], typ="l", col="red")
+points(pdbs_dimer$b[3,], typ="l", col="blue")
+points(pdbs_dimer$b[4,], typ="l", col="darkgreen")
+points(pdbs_dimer$b[5,], typ="l", col="orange")
+abline(v=99, col="gray", lty=2)
+```
+
+# 3. My Find- A-Gene Sequence 
+
+
+```{r}
+list.files(path="Novel_3e5e9/",
+           full.names = F,
+           pattern=".pdb")
+
+```
+
+```{r}
+pdb_files_novel <- list.files(path="Novel_3e5e9/",
+           full.names = T,
+           pattern=".pdb")
+
+pdbs_novel <- pdbaln(pdb_files_novel, fit=TRUE, exefile="msa")
+pdbs_novel
+```
+
+### Read AF models
+
+### RMSD
+
+```{r}
+rd_novel <- rmsd(pdbs_novel, fit=T)
+range(rd_novel)
+```
+
+```{r}
+colnames(rd_novel) <- paste0("m", 1:5)
+rownames(rd_novel) <- paste0("m", 1:5)
+pheatmap(rd_novel)
+```
+
+
+### RMSF
+
+```{r}
+rf_novel <- rmsf(pdbs_novel$xyz)
+plot.bio3d(rf_novel)
+```
+
+
+### Resideu conservation
+
+```{r}
+aln_file_novel <- list.files(path="Novel_3e5e9/",
+                       pattern=".a3m$",
+                       full.names = TRUE)
+```
+
+```{r}
+aln_novel <- read.fasta(aln_file_novel[1], to.upper = TRUE)
+dim(aln_novel$ali)
+```
+```{r}
+sim_novel <- conserv(aln_novel)
+```
+
+```{r}
+plotb3(sim_novel[1:235], sse=trim.pdbs(pdbs_novel, chain="A"),
+       ylab="Conservation Score")
+```
+```{r}
+con_novel <- consensus(aln_novel, cutoff = 0.9)
+con_novel$seq
+```
+
+```{r}
+m1_novel.pdb <- read.pdb(pdb_files_novel[1])
+occ_novel <- vec2resno(sim_novel[1:235], m1_novel.pdb$atom$resno)
+write.pdb(m1_novel.pdb, o=occ_novel, file="m1_novel_conserv.pdb")
+```
+
+
+### AF scores (pLDDT & PAE score plots)
+
+
+
+### pLDDT & PAE score plots
+
+
+```{r}
+plotb3(pdbs_novel$b[1,], typ="l", lwd=2)
+points(pdbs_novel$b[2,], typ="l", col="red")
+points(pdbs_novel$b[3,], typ="l", col="blue")
+points(pdbs_novel$b[4,], typ="l", col="darkgreen")
+points(pdbs_novel$b[5,], typ="l", col="orange")
+```
+
+
+## AI use
+
+Had gemini check over code for novel protein to ensure all the recycled code was functional for the novel protein. prompt to gemini was inputting the HIV_dimer code that was confusing and prompting gemini to "redo whole process with "novel" " for that line which included resideu conservation section, RMSF and plDDT and PAE score plot section, the same was also done to check over HIV_dimer in the same sections listed above
+
+
+
+
